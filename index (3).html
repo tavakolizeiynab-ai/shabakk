@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کتاب‌خانه من | سوگند پوررحیمی</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: #fffaf5;
+    color: #343044;
+    line-height: 1.9;
+}
+
+header {
+    background: #49345f;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #f5d6a5;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+nav a:hover {
+    color: #f5d6a5;
+}
+
+.hero {
+    background: linear-gradient(120deg, #49345f, #9876a8);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #f5d6a5;
+    color: #49345f;
+    padding: 11px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+section {
+    padding: 55px 8%;
+}
+
+.section-title {
+    text-align: center;
+    color: #49345f;
+    font-size: 27px;
+    margin-bottom: 30px;
+}
+
+.search {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 35px;
+    padding: 13px;
+    border: 1px solid #d5c4df;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.book {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 5px 18px #49345f15;
+    padding-bottom: 22px;
+    transition: 0.3s;
+}
+
+.book:hover {
+    transform: translateY(-7px);
+}
+
+.book img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.book h3 {
+    color: #49345f;
+    margin: 12px;
+}
+
+.book p {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #a16d39;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.about {
+    background: #f1e9f4;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+}
+
+.order {
+    background: white;
+    max-width: 550px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #49345f15;
+}
+
+.order input,
+.order select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d5c4df;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.order button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+footer {
+    background: #49345f;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer span {
+    color: #f5d6a5;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 کتاب‌خانه من</div>
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#books">کتاب‌ها</a>
+        <a href="#about">درباره ما</a>
+        <a href="#order">ثبت سفارش</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>به دنیای شگفت‌انگیز کتاب‌ها خوش آمدید!</h1>
+    <p>با کتاب خواندن، پنجره‌ای تازه به سوی دانایی باز کنید.</p>
+    <a href="#books" class="btn">مشاهده کتاب‌ها</a>
+</div>
+
+<section id="books">
+    <h2 class="section-title">📖 کتاب‌های فروشگاه</h2>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="جستجوی نام کتاب..."
+        oninput="searchBooks()"
+    >
+
+    <div class="books" id="bookList">
+
+        <div class="book">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500" alt="کتاب داستان">
+            <h3>دنیای شگفت‌انگیز</h3>
+            <p>داستانی جذاب و خواندنی</p>
+            <div class="price">۱۸۰,۰۰۰ تومان</div>
+            <button class="btn" onclick="selectBook('دنیای شگفت‌انگیز')">سفارش کتاب</button>
+        </div>
+
+        <div class="book">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500" alt="کتاب یادگیری">
+            <h3>قدرت یادگیری</h3>
+            <p>برای رشد و موفقیت</p>
+            <div class="price">۲۲۰,۰۰۰ تومان</div>
+            <button class="btn" onclick="selectBook('قدرت یادگیری')">سفارش کتاب</button>
+        </div>
+
+        <div class="book">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=500" alt="کتاب طبیعت">
+            <h3>رازهای طبیعت</h3>
+            <p>سفری به دنیای علم</p>
+            <div class="price">۱۵۰,۰۰۰ تومان</div>
+            <button class="btn" onclick="selectBook('رازهای طبیعت')">سفارش کتاب</button>
+        </div>
+
+        <div class="book">
+            <img src="https://images.unsplash.com/photo-1513001900722-370f803f498d?w=500" alt="کتاب شروع دوباره">
+            <h3>شروع دوباره</h3>
+            <p>داستانی الهام‌بخش</p>
+            <div class="price">۱۹۰,۰۰۰ تومان</div>
+            <button class="btn" onclick="selectBook('شروع دوباره')">سفارش کتاب</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">درباره ما</h2>
+    <p>
+        کتاب‌خانه من یک فروشگاه اینترنتی برای علاقه‌مندان
+        به کتاب و مطالعه است. هدف ما فراهم کردن فضایی
+        جذاب برای آشنایی با کتاب‌های متنوع و افزایش
+        علاقه به کتاب‌خوانی است.
+    </p>
+    <p style="margin-top:15px">
+        طراحی و تهیه سایت: سوگند پوررحیمی
+    </p>
+</section>
+
+<section id="order">
+    <h2 class="section-title">📝 فرم ثبت سفارش</h2>
+
+    <div class="order">
+        <form onsubmit="submitOrder(event)">
+            <input type="text" placeholder="نام" required>
+            <input type="text" placeholder="نام خانوادگی" required>
+            <input type="tel" placeholder="شماره تماس" required>
+
+            <select id="selectedBook" required>
+                <option value="">انتخاب کتاب مورد نظر</option>
+                <option>دنیای شگفت‌انگیز</option>
+                <option>قدرت یادگیری</option>
+                <option>رازهای طبیعت</option>
+                <option>شروع دوباره</option>
+            </select>
+
+            <button type="submit" class="btn">ثبت سفارش</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>کتاب‌خانه من | فروشگاه اینترنتی کتاب</p>
+    <p>طراحی شده توسط <span>سوگند پوررحیمی</span> 🌷</p>
+    <p>تمامی حقوق محفوظ است.</p>
+</footer>
+
+<script>
+function searchBooks() {
+    let value = document.getElementById("search").value;
+    let books = document.querySelectorAll(".book");
+
+    books.forEach(book => {
+        let title = book.querySelector("h3").innerText;
+        book.style.display = title.includes(value) ? "block" : "none";
+    });
+}
+
+function selectBook(book) {
+    document.getElementById("selectedBook").value = book;
+    document.getElementById("order").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function submitOrder(event) {
+    event.preventDefault();
+    alert("سفارش شما با موفقیت ثبت شد! 🌸");
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
